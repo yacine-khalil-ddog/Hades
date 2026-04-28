@@ -32,7 +32,7 @@ class LogModel(nn.Module):
     def __init__(self, device, vocab_size=300, **kwargs):
         super(LogModel, self).__init__()
         self.feature_type = kwargs["feature_type"]
-        if "word2vec" not in self.feature_type:
+        if self.feature_type not in ("word2vec", "raw"):
             self.embedder = Embedder(vocab_size, **kwargs)
 
         self.encoder = LogEncoder(device, **kwargs)
@@ -43,8 +43,8 @@ class LogModel(nn.Module):
     def forward(self, input_dict, flag=False):
         y = input_dict["label"].long().view(-1)
         log_x = input_dict["log_features"]
-        if "word2vec" not in self.feature_type: 
-            log_x = self.embedder(log_x)           
+        if self.feature_type not in ("word2vec", "raw"):
+            log_x = self.embedder(log_x)
         
         log_re = self.encoder(log_x) #[batch_size, W, hidden_size*dir_num]
         logits = self.decoder(log_re)

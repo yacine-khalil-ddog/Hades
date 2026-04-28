@@ -52,7 +52,7 @@ class TemporalEncoder(nn.Module):
         self.net = ConvNet(input_size, hidden_sizes, kernel_sizes, device=device, dropout=dropout, pooling=pooling)
 
     def forward(self, x: torch.Tensor): #[batch_size, T, input_size] --> [batch_size, T, temporal_dim]
-        x = x.type("torch.FloatTensor").to(x.device)
+        x = x.float()
         return self.net(x) 
         
 class InnerEncoder(nn.Module): 

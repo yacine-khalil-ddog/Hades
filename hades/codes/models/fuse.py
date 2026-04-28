@@ -47,7 +47,7 @@ class MultiEncoder(nn.Module):
         self.hidden_size = kwargs["hidden_size"]
     
         self.feature_type = kwargs["feature_type"]
-        if "word2vec" not in self.feature_type:
+        if self.feature_type not in ("word2vec", "raw"):
             self.embedder = Embedder(vocab_size, **kwargs)
         self.log_encoder = LogEncoder(device, **kwargs)
         
@@ -59,8 +59,8 @@ class MultiEncoder(nn.Module):
             self.attn_beta = CrossAttention(self.hidden_size)
     
     def forward(self, kpi_x, log_x):
-        if "word2vec" not in self.feature_type:
-            log_x = self.embedder(log_x)    
+        if self.feature_type not in ("word2vec", "raw"):
+            log_x = self.embedder(log_x)
 
         kpi_re = self.kpi_encoder(kpi_x) #[batch_size, T, hidden_size]
         log_re = self.log_encoder(log_x) #[batch_size, W, hidden_size]

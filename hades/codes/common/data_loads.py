@@ -3,7 +3,7 @@ import pickle
 import logging
 import numpy as np
 from torch.utils.data import Dataset
-from common.semantics import FeatureExtractor
+from common.semantics import FeatureExtractor, RawLogEmbedder
 import logging
 
 def load_sessions(data_dir): #both log and kpi
@@ -42,7 +42,10 @@ class Process():
     def __init__(self, var_nums, labeled_train, unlabel_train, test_chunks, supervised=False, **kwargs):
         self.var_nums = var_nums
 
-        self.ext = FeatureExtractor(**kwargs)
+        if kwargs.get("feature_type") == "raw":
+            self.ext = RawLogEmbedder(**kwargs)
+        else:
+            self.ext = FeatureExtractor(**kwargs)
         self.__train_ext(labeled_train, unlabel_train)
         
         labeled_train = self.ext.transform(labeled_train)

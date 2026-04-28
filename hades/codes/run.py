@@ -43,7 +43,7 @@ parser.add_argument("--inner_kernel_sizes", default=[3, 3, 3], type=int, nargs='
 parser.add_argument("--inner_dropout", default=0.5, type=float)
 
 ### Log params
-parser.add_argument("--feature_type", default="word2vec", type=str, choices=["word2vec", "sequential"])
+parser.add_argument("--feature_type", default="word2vec", type=str, choices=["word2vec", "sequential", "raw"])
 parser.add_argument("--log_window_size", default=20, type=int)
 parser.add_argument("--log_layer_num", default=4, type=int)
 parser.add_argument("--log_dropout", default=0.1, type=float)
@@ -54,6 +54,11 @@ parser.add_argument("--word2vec_model_type", default="fasttext", type=str, choic
 parser.add_argument("--word_embedding_dim", default=32, type=int)
 parser.add_argument("--word_window", default=5, type=int)
 parser.add_argument("--word2vec_epoch", default=50, type=int)
+
+# Raw-log embedder params (only used when --feature_type raw)
+parser.add_argument("--raw_model_name", default="sentence-transformers/all-MiniLM-L6-v2", type=str)
+parser.add_argument("--raw_embed_batch", default=256, type=int)
+parser.add_argument("--raw_cache_dir", default="../trained_wv/raw_cache/", type=str)
 
 ### Control params
 parser.add_argument("--data", type=str, required=True)
