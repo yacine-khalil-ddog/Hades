@@ -83,7 +83,7 @@ class FeatureExtractor(BaseEstimator):
             else:
                 self.oov.add(word)
                 if self.model_type == "naive" or self.model_type == "skip-gram": 
-                    feature.append(np.random.rand(self.word_vectors["padding"].shape)-0.5) #[-0.5, 0.5]
+                    feature.append(np.random.rand(*self.word_vectors["padding"].shape)-0.5) #[-0.5, 0.5]
                 else: 
                     feature.append(self.word_vectors[word])
         return np.array(feature).mean(axis=0).astype("float32") #[embedding_dim]
@@ -135,16 +135,17 @@ class FeatureExtractor(BaseEstimator):
 
 class RawLogEmbedder:
     """Drop-in replacement for FeatureExtractor that bypasses Drain parsing
-    and FastText-on-templates, embedding each log line directly via a
+    and Word2Vec-on-templates, embedding each log line directly via a
     sentence transformer. Same external interface: fit(chunks),
     transform(chunks, datatype) -> writes chunks[id]['log_features']
     of shape [L, S, E].
 
     Notes:
       - The pickle's chunks[*]['seqs'] field is read line-by-line. If those
-        entries are still Drain templates (current preprocess output), this
-        isolates the embedder change only. To truly test 'raw vs parsed',
-        regenerate the pickles with raw log content in seqs/logs.
+        entries are still Drain templates (parsed-log preprocess output),
+        this isolates the embedder change only. To truly test 'raw vs
+        parsed', regenerate the pickles with raw log content in seqs/logs
+        (see hades/preprocess/get_chunks_raw.py).
       - Set --word_embedding_dim to match the chosen model (384 for
         all-MiniLM-L6-v2, 768 for all-mpnet-base-v2). A dim mismatch is
         logged and self.embedding_dim is rewritten, but downstream layers
@@ -242,7 +243,3 @@ class RawLogEmbedder:
             logging.info("Cache grew by {} entries; saving.".format(len(self._cache) - pre))
             self._save_cache()
         return chunks
-                
-    
-        
-

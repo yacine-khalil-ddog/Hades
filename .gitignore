@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Data and model artifacts
+hades/chunk_*/
+hades/trained_wv/
+hades/result/
+result/
+*.pkl
+*.ckpt
+*.npy
+
+# Test scratch
+tests/_tmp/
+
+# Notebooks
+hades/notebooks/
+
+# OS
+.DS_Store
